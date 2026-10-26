@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.author }}</a>
+
+    <nav class="site-nav" id="site-nav">
+      {% for item in site.data.navigation %}
+        <a href="{{ item.url | relative_url }}" class="{% if page.url contains item.url %}active{% endif %}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"></button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>

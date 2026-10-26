@@ -1,0 +1,40 @@
+github_username: asmitsaha5
+author: Asmit Saha
+title: Asmit Saha
+description: Full-stack developer and CS student building web apps and ML projects
+url: "https://asmitsaha5.github.io"
+baseurl: ""
+lang: en
+image: /assets/img/profile.jpg
+markdown: kramdown
+permalink: /blog/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - old-site
+  - node_modules
+  - vendor
+photo: /assets/img/profile.jpeg
+email: asmitsaha5@gmail.com
+linkedin: https://linkedin.com/in/asmit-saha
+leetcode: https://leetcode.com/u/Asmit_Saha/
+gfg: https://www.geeksforgeeks.org/profile/its_asmit
+codeforces: https://codeforces.com/profile/asmitsaha5
+resume_id: 1WfHrSUrbooB1oUvqUGrR6m1jrz6QXOh6
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: project

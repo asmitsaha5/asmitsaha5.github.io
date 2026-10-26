@@ -1,0 +1,28 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+description: Projects by Asmit Saha, including a chess engine, an AI study platform and a car marketplace.  
+<h1>Projects</h1>
+
+<div class="grid">
+{% assign items = site.projects | sort: "order" %}
+{% for p in items %}
+  <article class="card project-card">
+    {% if p.image %}
+      <a href="{{ p.url | relative_url }}"><img class="thumb" src="{{ p.image | relative_url }}" alt="{{ p.title }} screenshot"></a>
+    {% endif %}
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    <div class="tags">
+      {% for t in p.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+    <p class="card-links">
+      <a href="{{ p.url | relative_url }}">Details</a>
+      {% if p.live %} · <a href="{{ p.live }}" target="_blank" rel="noopener">Live</a>{% endif %}
+      {% if p.repo %} · <a href="{{ p.repo }}" target="_blank" rel="noopener">Code</a>{% endif %}
+    </p>
+  </article>
+{% endfor %}
+</div>

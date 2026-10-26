@@ -1,97 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Asmit Saha · Full-stack developer</title>
-  <meta name="description" content="Portfolio of Asmit Saha, B.Tech CSE student building full-stack and AI-powered web apps.">
+---
+layout: default
+title: Home
+---
+description: Portfolio of Asmit Saha, a final-year CS student building full-stack and AI-powered web apps.
+<div class="home">
+  <aside>
+    {% if site.photo %}
+      <img class="avatar" src="{{ site.photo | relative_url }}" alt="{{ site.author }}">
+    {% endif %}
+    <ul class="link-list">
+      <li><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a></li>
+      <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a></li>
+      <li><a href="mailto:{{ site.email }}"><i class="fa-solid fa-envelope"></i>Email</a></li>
+      <li><a href="{{ site.leetcode }}" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i>LeetCode</a></li>
+      <li><a href="{{ site.codeforces }}" target="_blank" rel="noopener"><i class="fa-solid fa-chart-simple"></i>Codeforces</a></li>
+      <li><a href="{{ site.gfg }}" target="_blank" rel="noopener"><i class="fa-solid fa-laptop-code"></i>GeeksforGeeks</a></li>
+    </ul>
+  </aside>
 
-  <!-- Fonts: loaded from Google, styled in style.css -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <section>
+    <p class="role">Full-Stack Developer &amp; ML Enthusiast</p>
+    <p class="stack">React • Next.js • Firebase • Python • DSA</p>
 
-  <!-- Our own stylesheet: this line is the "link" between HTML and CSS -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <p>I'm a final-year B.Tech Computer Science student who builds full-stack and AI-powered web apps, and I like turning ideas into deployed, working products.</p>
 
-  <!-- 1. NAV: anchors (#about) scroll to the section with the matching id -->
-  <header class="nav">
-    <a class="nav__brand" href="#top">Asmit Saha</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <!-- Step 3 adds: Stats. -->
-    </nav>
-  </header>
+    <p>My focus areas include:</p>
+    <div class="focus-box">
+      <p>- Building responsive web apps with React and Next.js</p>
+      <p>- Authentication and data storage with Firebase</p>
+      <p>- Game-tree search and machine learning fundamentals</p>
+      <p>- Problem solving through DSA and competitive programming</p>
+    </div>
+  </section>
+</div>
 
-  <main id="top">
+<h2 class="section-title">Featured projects</h2>
+<ul class="post-list">
+  {% assign items = site.projects | sort: "order" %}
+  {% for p in items %}
+    <li>
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      <span class="meta">{{ p.summary }}</span>
+    </li>
+  {% endfor %}
+</ul>
+<p><a href="{{ '/projects/' | relative_url }}">See all projects →</a></p>
 
-    <!-- 2. HERO -->
-    <section class="hero">
-      <div class="hero__text">
-        <h1>I build web apps that actually ship.</h1>
-        <p class="hero__lead">
-          Final-year CS student at KIIT. I make full-stack and AI-powered products
-          with React, Next.js and Firebase, from a chess engine with Minimax AI
-          to an academic assistant built at a hackathon.
-        </p>
-        <div class="hero__links">
-          <a class="btn" href="https://github.com/asmitsaha5" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/asmit-saha-a57794285/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="mailto:asmitsaha5@gmail.com">Email me</a>
-        </div>
-      </div>
-      <!-- The chessboard is pure CSS, no image file needed -->
-      <div class="board" aria-hidden="true"><span>♞</span></div>
-    </section>
-
-    <!-- 3. ABOUT -->
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>
-        I'm a B.Tech Computer Science student at KIIT (expected May 2027). I like
-        turning ideas into deployed, working products, and I practise competitive
-        programming regularly to keep my problem-solving and CS fundamentals sharp.
-      </p>
-    </section>
-
-        <!-- PROJECTS: the cards are NOT written here. script.js builds them from projects.js -->
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div id="project-list" class="projects"></div>
-      <p class="more">More practice and coursework repos:
-        <a href="https://github.com/asmitsaha5/LeetcodeProblems" target="_blank" rel="noopener">LeetCode</a>,
-        <a href="https://github.com/asmitsaha5/Codeforces" target="_blank" rel="noopener">Codeforces</a>,
-        <a href="https://github.com/asmitsaha5/Data-Structure" target="_blank" rel="noopener">Data Structures</a>,
-        <a href="https://github.com/asmitsaha5/Machine-Learning-Capstone" target="_blank" rel="noopener">ML Capstone</a>.
-      </p>
-    </section>
-
-    <!-- 4. SKILLS -->
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>C/C++, Python, JavaScript, SQL</dd>
-        <dt>Web &amp; cloud</dt>
-        <dd>React, Next.js, Firebase, Google Cloud Platform, Vercel</dd>
-        <dt>Tools</dt>
-        <dd>Git, GitHub, VS Code, Codex, Claude</dd>
-        <dt>Coursework</dt>
-        <dd>Data Structures, Operating Systems, OOP, DBMS, Computer Networks, Software Engineering, AI, Machine Learning</dd>
-      </dl>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <p>© 2026 Asmit Saha</p>
-  </footer>
-
-  <script src="projects.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+<p>Outside of code, I'm learning Japanese.</p>  
